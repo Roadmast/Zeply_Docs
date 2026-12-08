@@ -1,0 +1,122 @@
+---
+title: "Connect a SIP trunk"
+description: "Link your phone carrier so your team can make and answer calls from the dashboard."
+---
+
+import { Visual } from "/snippets/visual.mdx";
+
+You'll connect your carrier's SIP trunk to Sayvy AI, then point your numbers at Sayvy AI so calls ring in the dashboard. It takes about 10 minutes, plus any time your carrier needs to apply changes.
+
+<Visual kind="gif" note="Creating a trunk in the wizard and landing on the trunk's Overview" />
+
+## Before you start
+
+Have these ready from your carrier's portal:
+
+- Your phone numbers, with the country code (for example `+14155550100`)
+- The termination gateway host, such as `sip.example.com`
+- The IP addresses your carrier sends calls from (optional, but recommended)
+- A SIP username and password, if your carrier uses them for outbound calls. Vobiz and Vonage always need them.
+
+## Create the trunk
+
+<Steps>
+  <Step title="Open Connections">
+    Click **Connections** in the sidebar, find the **SIP Trunk** card, and click **Create Trunk**.
+
+    <Visual note="SIP Trunk card on the Connections page with the Create Trunk button" />
+  </Step>
+  <Step title="Choose your carrier">
+    Pick your carrier from the grid, or **Custom** if it isn't listed. Then fill in:
+
+    - **Trunk name**: a label your team will recognise, such as "Main inbound line"
+    - **Channels**: how many calls can run at the same time. Match the limit on your carrier plan.
+    - **Outbound gateway**: the host Sayvy AI dials for outgoing calls
+
+    Click **Continue**.
+
+    <Visual note="Provider step: carrier grid, trunk name, channels, and outbound gateway" />
+  </Step>
+  <Step title="Add carrier IPs and credentials">
+    Add each IP address or CIDR range your carrier sends calls from, for example `203.0.113.10/32`. Inbound calls from other addresses are refused.
+
+    If your carrier uses a username and password for outbound calls, enter them here. Leave them empty if the carrier allowlists Sayvy AI by IP instead.
+
+    <Visual note="Carrier IPs step with two IPs added and the username and password fields" />
+  </Step>
+  <Step title="Add your numbers">
+    Enter each number that should ring on this trunk, including the country code, and press Enter after each one. Add at least one. Outbound calls show one of these numbers as the caller ID.
+
+    <Visual note="Numbers step with phone numbers added" />
+  </Step>
+  <Step title="Review and create">
+    Check the summary and click **Create trunk**. The trunk opens on its **Overview** tab and shows **Waiting for carrier** until the first call arrives.
+
+    <Visual note="Review step summary with the Create trunk button" />
+  </Step>
+</Steps>
+
+## Configure your carrier
+
+The trunk's **Overview** tab has a **Carrier setup** panel with everything your carrier needs.
+
+<Visual note="Carrier setup panel showing the inbound SIP address and outbound gateway, with copy buttons" />
+
+<Steps>
+  <Step title="Point inbound calls at Sayvy AI">
+    Copy the address next to **Point your numbers at**. In your carrier's portal, set it as the SIP URI or origination address for each number on the trunk. Use port 5060 over UDP or TCP, or port 5061 for TLS.
+
+    <Visual note="Carrier portal: origination URI field with the Sayvy AI SIP address pasted in" />
+  </Step>
+  <Step title="Allow outbound calls from Sayvy AI">
+    In the carrier's portal, allow calls through your termination gateway, either by allowlisting Sayvy AI or by creating the SIP credentials you entered in the wizard. Ask Sayvy AI support for the IP addresses to allowlist.
+
+    <Visual note="Carrier portal: termination settings with credentials or IP allowlist" />
+  </Step>
+  <Step title="Test the trunk">
+    Back in Sayvy AI, click **Test trunk** to check that the configuration is complete. Then call one of your numbers from a mobile phone with the dashboard open. You should get an incoming call notification, and the trunk status changes to **Active**.
+
+    <Visual note="Test trunk result message and the trunk status showing Active" />
+  </Step>
+</Steps>
+
+## Change the trunk later
+
+Click **Manage Trunk** on the SIP Trunk card and open the **Connection** tab. From there you can:
+
+- Add or remove carrier IPs and numbers
+- Add gateways and move them up or down to set priority. Sayvy AI tries them from top to bottom.
+- Turn **Dial with leading plus** off if your carrier rejects numbers that start with `+`
+- Update or remove the carrier credentials
+
+<Visual note="Connection tab with carrier IPs, numbers, gateways, and credentials panels" />
+
+To remove the trunk, click **Delete** on the card. Calls to its numbers stop reaching your team, and outbound calls through it fail.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Calls to my number never ring in the dashboard">
+    Check that the number on the trunk matches the one at your carrier, country code included. If you listed carrier IPs, make sure the carrier's current signalling IPs are all there. Someone on the team must have the dashboard open in this workspace and not already be on a call.
+  </Accordion>
+  <Accordion title="Outbound calls fail straight away">
+    Confirm the gateway host and port, and that your carrier allows calls from Sayvy AI. For Vobiz and Vonage, check the username and password. Some carriers reject the leading plus, so try turning **Dial with leading plus** off.
+  </Accordion>
+  <Accordion title="The trunk stays on Waiting for carrier">
+    No call has reached the trunk yet. Finish the carrier setup above, then call one of your numbers.
+  </Accordion>
+  <Accordion title="A number can't be added">
+    Each number can belong to only one trunk. Numbers must be in E.164 format, such as `+919876543210`.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Make and answer calls" icon="phone" href="/guides/dialer">
+    Use the Dialer.
+  </Card>
+  <Card title="How SIP trunks work" icon="book" href="/documentation/integrations/sip-trunks">
+    Routing, limits, and statuses.
+  </Card>
+</CardGroup>

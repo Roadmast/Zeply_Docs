@@ -1,0 +1,76 @@
+---
+title: "Make and answer calls"
+description: "Call customers and pick up incoming calls from the Dialer."
+---
+
+import { Visual } from "/snippets/visual.mdx";
+
+The **Dialer** lets you call any phone number and answer calls to your business numbers from the browser. Calls go through your SIP trunk, so customers see your business number.
+
+<Visual kind="gif" note="Placing a call from the keypad, talking, and ending it" />
+
+<Note>
+You need a [connected SIP trunk](/guides/connections/sip-trunk) with at least one number. The first time you call, allow microphone access when the browser asks.
+</Note>
+
+## Make a call
+
+<Steps>
+  <Step title="Open the Dialer">
+    Click **Dialer** in the sidebar, then click **Keypad**.
+
+    <Visual note="Dialer page with Recents and the Keypad button" />
+  </Step>
+  <Step title="Enter the number">
+    Pick the country code from the list (you can search by country or code), then type the number or tap it on the keypad. Hold the delete key to clear the number.
+
+    <Visual note="Keypad with the country code list open" />
+  </Step>
+  <Step title="Press call">
+    The call starts ringing. Once the other side answers, you can mute yourself or end the call.
+
+    <Visual note="Keypad during a connected call, with mute and end call buttons" />
+  </Step>
+  <Step title="Keep working during the call">
+    You can leave the Dialer page. A call bar stays at the top of the dashboard with mute and end call buttons. Click it to return to the Dialer.
+
+    <Visual note="Call bar at the top of the inbox during a call" />
+  </Step>
+</Steps>
+
+To call someone back, find them in **Recents** and click the phone icon on their row.
+
+## Answer a call
+
+When someone calls one of your numbers, an available teammate gets an incoming call notification with the caller's name or number. Keep the dashboard open in the right workspace to receive calls.
+
+<Visual note="Incoming call notification with accept and decline buttons" />
+
+- Click accept to answer in the browser.
+- Click decline to pass the call to the next available teammate.
+
+If you don't respond within 20 seconds, the call moves to someone else. Calls are shared in turn, so each teammate gets roughly the same number, and anyone already on a call is skipped.
+
+## Review your calls
+
+**Recents** lists every call made or answered through the Dialer, with name, number, status, duration, and time.
+
+<Visual note="Recents list showing outbound, inbound, and missed calls" />
+
+- Switch between **My calls** and **Workspace** to see just yours or the whole team's.
+- Search by name or number.
+- Open a caller's contact record in the CRM from their row.
+- Use the delete icon to remove a call from history.
+
+Calls handled by AI agents aren't listed here. Find them in [Call logs](/guides/call-logs).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Connect a SIP trunk" icon="plug" href="/guides/connections/sip-trunk">
+    Set up or change your carrier.
+  </Card>
+  <Card title="How the Dialer works" icon="book" href="/documentation/conversations/dialer">
+    Routing and call statuses.
+  </Card>
+</CardGroup>

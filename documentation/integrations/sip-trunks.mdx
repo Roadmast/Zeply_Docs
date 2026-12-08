@@ -1,0 +1,91 @@
+---
+title: "SIP trunks"
+description: "Bring your own carrier so your team can make and take phone calls from the Sayvy AI dashboard."
+---
+
+A SIP trunk connects Sayvy AI to the phone carrier that owns your numbers. Once it's set up, your team places calls to any phone number from the [Dialer](/documentation/conversations/dialer) and answers calls to your business numbers in the browser. You keep your carrier, your numbers, and your call rates; Sayvy AI handles the call signalling and the audio.
+
+<Note>
+SIP trunk calls are for people on your team. AI agents still answer calls over WhatsApp and the web widget. Their calls appear in [Call logs](/documentation/conversations/call-logs), while human calls appear in the Dialer.
+</Note>
+
+To set one up step by step, follow [Connect a SIP trunk](/guides/connections/sip-trunk).
+
+## Supported carriers
+
+Pick your carrier when you create the trunk. Sayvy AI fills in its port, transport, codecs, and DTMF settings.
+
+| Carrier | Outbound authentication |
+|---|---|
+| Acefone, Airtel, Exotel, Plivo, Telnyx, Twilio, VoiceLink | IP allowlist, or a username and password |
+| Vobiz, Vonage | Username and password required |
+| Custom | Any carrier that accepts standard SIP over UDP, TCP, or TLS |
+
+## How a trunk is set up
+
+A trunk has two directions, and each one is configured on a different side.
+
+| Direction | Configured in Sayvy AI | Configured at your carrier |
+|---|---|---|
+| Inbound (carrier to Sayvy AI) | Your phone numbers and, optionally, the carrier's IP addresses | Point your numbers at the SIP address shown on the trunk's **Overview** |
+| Outbound (Sayvy AI to carrier) | The carrier's termination gateway, plus credentials if the carrier needs them | Allow calls from Sayvy AI, by IP allowlist or by the credentials you entered |
+
+## Trunk settings
+
+| Setting | What it means | Limits |
+|---|---|---|
+| Name | A label for the trunk, such as "Main inbound line" | Up to 80 characters |
+| Carrier | The provider preset | One of the carriers above |
+| Channels | How many calls can run at the same time | 1 to 1,000. Default 10 |
+| Outbound gateways | The carrier hosts that Sayvy AI dials, tried in priority order | Up to 10. Port defaults to 5060 |
+| Carrier IPs | The addresses inbound calls may come from | Up to 50 IPv4 addresses or CIDR ranges |
+| Numbers | The numbers that ring on this trunk, in E.164 format such as `+14155550100` | 1 to 500. A number can belong to only one trunk |
+| Credentials | Username and password for outbound calls | Can't contain `;`, `[`, `]`, or line breaks |
+| Dial with leading plus | Whether dialled numbers are sent as `+91…` or `91…` | Turn off if your carrier rejects the plus |
+
+The trunk's **Advanced** section shows transport, codecs (`PCMU`, `PCMA`), and DTMF (`RFC 2833`). Sayvy AI manages these values.
+
+## Inbound calls
+
+Your carrier sends each call to `sip:<your number>@<Sayvy AI SIP domain>`. The exact address appears on the trunk's **Overview** with a copy button. Sayvy AI accepts SIP on port 5060 over UDP or TCP, and on port 5061 over TLS. Numbers can arrive with or without the plus.
+
+When a call arrives, Sayvy AI:
+
+1. Finds the trunk that owns the dialled number. Calls to unknown numbers are refused.
+2. Checks the sender's IP against the trunk's carrier IPs, if any are listed. A call from an address outside the list is refused and no one is notified.
+3. Logs the call as ringing and offers it to one teammate, chosen by round robin.
+
+### Who gets the call
+
+A teammate is available when they have the Sayvy AI dashboard open in the workspace that owns the trunk and aren't already on a call. Offers rotate, starting after the last person who was offered a call, so calls spread evenly across the team.
+
+The offered teammate sees an incoming call notification with the caller's name, or the number if the caller isn't a known contact. If they decline, don't answer within 20 seconds, or close the dashboard, the call moves to the next available teammate. If nobody picks up, the call is logged as missed.
+
+<Tip>
+Carrier IPs are optional, but adding them is safer. Without them, any server that knows your SIP address and a number on the trunk can ring your team.
+</Tip>
+
+## Outbound calls
+
+Calls from the Dialer go out through your carrier's gateway, with one of the trunk's numbers as the caller ID. If you list more than one gateway, Sayvy AI tries them in the order shown. Your carrier bills these calls as it normally would.
+
+## Trunk status
+
+| Status | Meaning |
+|---|---|
+| Waiting for carrier | The trunk is saved, but no call has reached it yet |
+| Active | Calls are flowing through the trunk |
+| Error | The trunk couldn't be applied. Check the settings and save again |
+
+The trunk page also shows active calls against your channel count, the number of numbers, and when the last inbound and outbound calls happened. **Test trunk** checks that the configuration is complete; to confirm the carrier side, call one of your numbers.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Connect a SIP trunk" icon="plug" href="/guides/connections/sip-trunk">
+    Step-by-step setup.
+  </Card>
+  <Card title="Dialer" icon="phone" href="/documentation/conversations/dialer">
+    How your team makes and takes calls.
+  </Card>
+</CardGroup>

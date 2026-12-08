@@ -1,0 +1,53 @@
+---
+title: "Dialer"
+description: "Make and answer phone calls from the browser through your own SIP trunk."
+---
+
+The **Dialer** is a softphone built into the dashboard. Your team uses it to call customers and to answer calls to your business numbers, with no desk phone or extra app. Calls run through your [SIP trunk](/documentation/integrations/sip-trunks), so the audio goes over your carrier and the caller sees your business number.
+
+The Dialer handles calls between people. Calls handled by AI agents are listed in [Call logs](/documentation/conversations/call-logs).
+
+## Before you start
+
+- A SIP trunk connected in **Connections**, with at least one phone number. That number is the caller ID for outbound calls.
+- Microphone access allowed in your browser for the Sayvy AI dashboard.
+- For incoming calls, the dashboard open in the workspace that owns the trunk.
+
+## Making a call
+
+Open **Dialer** and click **Keypad**. Choose the country code, enter the number or type it on the keypad, and press the call button. You can also call back anyone in **Recents** with the phone icon on their row.
+
+While the call is connected you can mute and unmute yourself or end the call. A call bar stays at the top of the dashboard, so you can move to the inbox or a contact's profile without hanging up.
+
+## Answering a call
+
+When a call comes in, one available teammate gets an incoming call notification showing who is calling. Click accept to answer in the browser, or decline to pass the call to the next teammate. Calls are shared by round robin, and anyone already on a call is skipped. If nobody answers, the call is logged as missed. [How inbound routing works](/documentation/integrations/sip-trunks#inbound-calls).
+
+## Recents
+
+**Recents** lists every Dialer call with the contact's name, number, status, duration, and time. Switch between **My calls** and **Workspace** to see your own calls or the whole team's. Search by name or number, open the contact in the CRM, or delete a row from history.
+
+A caller whose number matches a contact shows by name. Otherwise the row shows the number, or "Unknown caller" when no number was sent.
+
+## Call statuses
+
+| Status | Meaning |
+|---|---|
+| Initiated | The call is being set up |
+| Ringing | The other side is ringing, or an incoming call is waiting for a teammate |
+| Answered | The call is connected |
+| Completed | The call connected and then ended normally |
+| Missed | An incoming call that nobody answered |
+| Rejected | The call was declined |
+| Busy | The other side was busy |
+| Failed | The call couldn't be connected |
+| Cancelled | The call was ended before it connected |
+
+A status only moves forward. Once a call reaches a final status, it doesn't change.
+
+## What isn't available yet
+
+- Call transfer, hold, and conference calls
+- Call recording and voicemail
+- Routing rules other than round robin
+- Incoming call alerts when the dashboard is closed

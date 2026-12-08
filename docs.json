@@ -99,6 +99,7 @@
             "pages": [
               "documentation/conversations/inbox",
               "documentation/inbox/channels",
+              "documentation/conversations/dialer",
               "documentation/inbox/ai-human-handoff",
               "documentation/messaging/quick-replies",
               "documentation/messaging/templates"
@@ -162,6 +163,7 @@
                   "documentation/whatsapp/interactive-messages"
                 ]
               },
+              "documentation/integrations/sip-trunks",
               "documentation/integrations/google-calendar",
               "documentation/integrations/calendly"
             ]
@@ -208,6 +210,7 @@
               "guides/connections/instagram",
               "guides/connections/email",
               "guides/connections/website-chatbot",
+              "guides/connections/sip-trunk",
               "guides/connections/google-calendar",
               "guides/connections/calendly"
             ]
@@ -266,6 +269,7 @@
                   "guides/contacts/kanban"
                 ]
               },
+              "guides/dialer",
               "guides/call-logs",
               "guides/analytics"
             ]
@@ -577,6 +581,7 @@
                 "group": "2026",
                 "icon": "calendar",
                 "pages": [
+                  "changelog/2026/december",
                   "changelog/2026/november",
                   "changelog/2026/october"
                 ]
