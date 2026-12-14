@@ -208,6 +208,7 @@
               "guides/connections",
               "guides/connections/whatsapp",
               "guides/connections/instagram",
+              "guides/connections/messenger",
               "guides/connections/email",
               "guides/connections/website-chatbot",
               "guides/connections/sip-trunk",

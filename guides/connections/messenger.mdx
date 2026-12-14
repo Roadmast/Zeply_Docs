@@ -1,0 +1,59 @@
+---
+title: "Connect Messenger"
+description: "Receive Facebook Messenger chats from your Page in the inbox."
+---
+
+import { Visual } from "/snippets/visual.mdx";
+
+You'll link a Facebook Page so the Messenger chats people send it arrive in the inbox.
+
+<Visual kind="gif" note="Connect Messenger from the card to the first message in the inbox" />
+
+<Steps>
+  <Step title="Open Connections">
+    Click **Connections** in the sidebar and find the **Facebook Messenger** card.
+
+    <Visual note="Facebook Messenger card before connecting" />
+  </Step>
+  <Step title="Click Connect Messenger">
+    Sign in with the Facebook account that manages your Page. In Meta's dialog, choose the Page to connect and approve access.
+
+    <Visual note="Meta sign-in with the Page picker" />
+  </Step>
+  <Step title="See the connected card">
+    You return to **Connections**. The card shows the Page name and Page ID, with an **Active** status once Sayvy AI is receiving messages.
+
+    <Visual note="Connected Facebook Messenger card with Active status" />
+  </Step>
+  <Step title="Send a test message">
+    From a personal Facebook account, send a message to your Page. Click **Inbox** and open the new conversation.
+
+    <Visual note="Inbox with a Messenger conversation open" />
+  </Step>
+</Steps>
+
+<Note>
+AI agents don't reply on Messenger yet, so messages wait for your team.
+</Note>
+
+## Good to know
+
+- A workspace connects one Page. If you approve several in Meta's dialog, the first one is used.
+- A Page can belong to only one workspace. If it's already connected elsewhere, the connection fails until it's disconnected there.
+- Meta lets a Page reply within 24 hours of the customer's last message.
+- Connecting needs a paid plan. You can still disconnect after a downgrade.
+
+<Accordion title="The card says Not receiving">
+Sayvy AI couldn't subscribe to your Page's messages during sign-in. Disconnect, then connect again and approve every permission Meta asks for.
+</Accordion>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Reply in the inbox" icon="inbox" href="/guides/inbox/reply">
+    Answer the message.
+  </Card>
+  <Card title="Channels" icon="book" href="/documentation/inbox/channels">
+    What each channel supports.
+  </Card>
+</CardGroup>

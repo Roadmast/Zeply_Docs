@@ -1,9 +1,25 @@
 ---
 title: "Sayvy AI Updates for December, 2026"
 sidebarTitle: "December, 2026"
-description: "December 2026 Sayvy AI changelog: SIP trunk channel for bringing your own carrier, and a browser Dialer for your team to make and answer phone calls with round-robin inbound routing."
+description: "December 2026 Sayvy AI changelog: Facebook Messenger channel for Page chats in the inbox, SIP trunk channel for bringing your own carrier, and a browser Dialer for your team to make and answer phone calls with round-robin inbound routing."
 tag: "LATEST"
 ---
+
+<Update label="9th December, 2026" description="Channels & Inbox">
+  ## Facebook Messenger Channel
+
+  Connect a Facebook Page and answer its Messenger chats from the same inbox as WhatsApp, Instagram, and email.
+
+  ### What's New
+  * **Messenger Connection:** Click **Connect Messenger** on the **Connections** page, sign in with Facebook, and pick your Page in Meta's dialog. The card shows the Page name, Page ID, and whether messages are coming in.
+  * **Inbox Conversations:** Messages sent to your Page open a ticket in the inbox, with attachments kept on the message. Your team replies with text, images, video, audio, or files.
+  * **Automatic Contacts:** Each new sender is saved as a CRM contact with their Facebook name and profile picture, and triggers the `lead.created` and `conversation.started` webhooks.
+  * **One Page per Workspace:** A Page can be linked to only one workspace at a time, so chats never land in the wrong place.
+
+  AI agents don't reply on Messenger yet; conversations wait for your team. Connecting Messenger needs a paid plan.
+
+  [Connect Messenger](/guides/connections/messenger) · [Channels](/documentation/inbox/channels)
+</Update>
 
 <Update label="7th December, 2026" description="Telephony & Calling">
   ## SIP Trunks & Team Dialer

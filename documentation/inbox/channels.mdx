@@ -1,6 +1,6 @@
 ---
 title: "Channels"
-description: "Connect WhatsApp, Instagram, email, and your website chatbot to the inbox."
+description: "Connect WhatsApp, Instagram, Messenger, email, and your website chatbot to the inbox."
 ---
 
 Channels are connected on the **Connections** page. Each one has its own card, and once connected the card shows the account details along with buttons to update or disconnect.
@@ -10,6 +10,7 @@ Channels are connected on the **Connections** page. Each one has its own card, a
 | WhatsApp Business | Yes | Yes | A Meta business account and a number registered for the WhatsApp Business Platform |
 | Website Chatbot | Yes | Yes | Access to your website's HTML |
 | Instagram Direct | No | No | An Instagram professional account |
+| Facebook Messenger | No | No | A Facebook Page you manage |
 | Email Channel | No | No | An email inbox that can auto-forward, such as Gmail or Outlook |
 
 ## WhatsApp Business
@@ -25,6 +26,14 @@ Click **Configure Chatbot** to set the widget's title, greeting, suggested quest
 ## Instagram Direct
 
 Click **Connect Instagram** and sign in with your Instagram professional account. You don't need to link a Facebook page. Direct messages then arrive in the inbox, and your team can reply with text, images, video, or audio. A workspace can connect one Instagram account.
+
+## Facebook Messenger
+
+Click **Connect Messenger**, sign in with the Facebook account that manages your Page, and choose the Page in Meta's dialog. The card then shows the Page name and Page ID. Chats sent to the Page arrive in the inbox, and your team can reply with text, images, video, audio, or files.
+
+Each new sender becomes a CRM contact with their Facebook name and profile picture, and fires the `lead.created` and `conversation.started` webhooks. A workspace can connect one Page, and a Page can't be connected to two workspaces at once. Meta allows replies within 24 hours of the customer's last message.
+
+If the card shows **Not receiving**, Sayvy AI couldn't subscribe to the Page's messages. Disconnect and connect again, approving every permission Meta asks for.
 
 ## Email Channel
 
