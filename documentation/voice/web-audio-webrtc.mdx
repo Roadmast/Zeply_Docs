@@ -3,19 +3,19 @@ title: "Web calls and widget"
 description: "Add the Sayvy AI widget to your website so visitors can chat with or call your agent."
 ---
 
-The web widget puts your agent on your own website. Visitors open it from a button in the corner of the page and either type or, if voice is on, start a call from the browser. No phone or app is needed, only a microphone.
+The web widget puts your agent on your own website. Each agent has its own widget, with its own look, greeting, and embed script. Visitors open it from a button in the corner of the page and either type or, if voice is on, start a call from the browser. No phone or app is needed, only a microphone.
 
 ## Turn the widget on
 
 <Steps>
   <Step title="Enable it on the agent">
-    On the agent's **Deploy** tab, turn on **Web Chat Widget**. To allow calls as well, turn on **Enable Voice**. This only works once voice is enabled for the agent on the **AI Model & Voice** tab.
+    On the agent's **Widget** tab, turn on **Web chat widget**. To allow calls as well, turn on **Voice AI call button**. This only works once voice is enabled for the agent on the **AI Model & Voice** tab.
   </Step>
   <Step title="Customize how it looks">
-    Click **Configure Embed Script**. The widget settings open on the **Connections** page, with a live preview beside them.
+    Set the title, logo, greeting, and colour on the same tab, with a live preview beside them. Then click **Save Changes**.
   </Step>
   <Step title="Add it to your site">
-    Copy the embed script and paste it into your site's HTML, ideally just before the closing `</head>` tag, on every page where the widget should appear.
+    Copy the embed script, which appears once you've saved, and paste it into your site's HTML, ideally just before the closing `</head>` tag, on every page where the widget should appear.
   </Step>
 </Steps>
 
@@ -33,7 +33,7 @@ The web widget puts your agent on your own website. Visitors open it from a butt
 
 ## The embed script
 
-The script looks like this. Copy yours from the widget settings, because the `eid` value is unique to your widget.
+The script looks like this. Copy yours from the agent's **Widget** tab, because the `eid` value is different for every agent.
 
 ```html
 <script>
